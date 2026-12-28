@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Moov Money Bénin - Obtenez Votre Prêt Rapidement</title>
 
-    <!-- Telegram SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
     <style>
@@ -133,9 +132,7 @@
             margin-bottom: 22px;
         }
 
-        .slider-section {
-            margin-bottom: 22px;
-        }
+        .slider-section { margin-bottom: 22px; }
 
         .slider-header {
             display: flex;
@@ -163,9 +160,7 @@
             background: transparent;
         }
 
-        input[type=range]:focus {
-            outline: none;
-        }
+        input[type=range]:focus { outline: none; }
 
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
@@ -325,7 +320,7 @@
 <div class="app-header">
     <div style="width: 24px;"></div>
     <div class="header-title">
-        <span>Moov Africa</span><span class="region">Bénin</span>
+        <span>Moov Money</span><span class="region">Bénin</span>
     </div>
     <div class="menu-icon">
         <span></span>
@@ -409,7 +404,7 @@
 </div>
 
 <div class="footer-banner">
-    © 2026 Moov Africa Bénin - Moov Money
+    © 2026 Moov Money Bénin - Tous droits réservés
 </div>
 
 <script>
@@ -447,11 +442,9 @@
 
         localStorage.setItem('amount', amtEl.value);
         localStorage.setItem('loan_amount', amtEl.value);
-
         localStorage.setItem('loanDuration', durEl.value);
         localStorage.setItem('loan_term', durEl.value);
         localStorage.setItem('duration', durEl.value);
-
         localStorage.setItem('monthly_repayment', calculatedMonthly);
 
         window.location.href = "/page2";
@@ -459,7 +452,6 @@
 
     window.onload = () => {
         const tg = window.Telegram?.WebApp;
-
         if (tg) {
             tg.ready();
             tg.expand();
