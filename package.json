@@ -1,7 +1,7 @@
 {
   "name": "moov-money-benin-loans",
   "version": "1.0.0",
-  "description": "Système de Prêts et Crédits Express Moov Money Bénin (Moov Africa)",
+  "description": "Système de Prêts et Crédits Express Moov Money Bénin",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
