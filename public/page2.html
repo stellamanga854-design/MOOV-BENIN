@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Moov Money Bénin - Demande de Prêt</title>
 
-    <!-- Telegram SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
     <style>
@@ -66,7 +65,7 @@
             transform: translateX(-50%);
             display: flex;
             align-items: center;
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 900;
             letter-spacing: -0.5px;
             color: #ffffff;
@@ -74,7 +73,7 @@
 
         .header-title .region {
             color: #ffffff;
-            font-size: 12px;
+            font-size: 11px;
             margin-left: 6px;
             font-weight: 700;
             text-transform: uppercase;
@@ -146,9 +145,7 @@
             border-radius: 3px;
         }
 
-        .step-bar.active {
-            background-color: var(--moov-orange);
-        }
+        .step-bar.active { background-color: var(--moov-orange); }
 
         .form-group {
             margin-bottom: 20px;
@@ -175,13 +172,8 @@
             transition: border-color 0.2s;
         }
 
-        .form-control::placeholder {
-            color: #a0aec0;
-        }
-
-        .form-control:focus {
-            border-color: var(--moov-blue);
-        }
+        .form-control::placeholder { color: #a0aec0; }
+        .form-control:focus { border-color: var(--moov-blue); }
 
         select.form-control {
             appearance: none;
@@ -235,9 +227,9 @@
 <body>
 
 <div class="app-header">
-    <a href="javascript:history.back()" class="back-btn">← Retour</a>
+    <a href="/" class="back-btn">← Retour</a>
     <div class="header-title">
-        <span>Moov</span><span class="region">Bénin</span>
+        <span>Moov Money</span><span class="region">Bénin</span>
     </div>
     <div class="menu-icon">
         <span></span>
@@ -269,7 +261,7 @@
 
         <div class="form-group">
             <label for="loanAmt">Montant du Prêt (FCFA)</label>
-            <input type="number" id="loanAmt" class="form-control" placeholder="250000" value="250000" min="5000" step="1000" required>
+            <input type="number" id="loanAmt" class="form-control" placeholder="250000" value="250000" required>
         </div>
 
         <div class="form-group">
@@ -290,29 +282,20 @@
             <textarea id="loanPurpose" class="form-control" placeholder="À quoi sera utilisé ce prêt ?" required></textarea>
         </div>
 
-        <button type="submit" id="submitBtn" class="btn-next">SUIVANT</button>
+        <button type="submit" class="btn-next">SUIVANT</button>
     </form>
 </div>
 
 <div class="footer-banner">
-    © 2026 Moov Africa Bénin - Tous droits réservés
+    © 2026 Moov Money Bénin - Tous droits réservés
 </div>
 
 <script>
-    const tg = window.Telegram?.WebApp;
-
     window.onload = () => {
-        if (tg && tg.initData) {
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
             tg.ready();
             tg.expand();
-
-            tg.MainButton.setText("SUIVANT");
-            tg.MainButton.setParams({
-                bg_color: "#ff6600",
-                text_color: "#ffffff"
-            });
-            tg.MainButton.onClick(handleFormSubmit);
-            tg.MainButton.show();
         }
 
         const savedAmount = localStorage.getItem('loan_amount') || localStorage.getItem('amount') || localStorage.getItem('appliedAmount');
@@ -320,18 +303,14 @@
 
         if (savedAmount) {
             const digitsOnly = savedAmount.toString().replace(/\D/g, '');
-            if (digitsOnly) {
-                document.getElementById('loanAmt').value = digitsOnly;
-            }
+            if (digitsOnly) document.getElementById('loanAmt').value = digitsOnly;
         }
 
         if (savedDuration) {
-            const targetMonths = savedDuration.toString().replace(/\D/g, '');
+            const formattedDuration = savedDuration.toString().trim().toLowerCase();
             const selectEl = document.getElementById('loanTerm');
-
             for (let i = 0; i < selectEl.options.length; i++) {
-                const optionMonths = selectEl.options[i].value.replace(/\D/g, '');
-                if (optionMonths === targetMonths) {
+                if (selectEl.options[i].value.toLowerCase().includes(formattedDuration) || formattedDuration.includes(selectEl.options[i].value.toLowerCase().replace(/\D/g, ''))) {
                     selectEl.selectedIndex = i;
                     break;
                 }
@@ -339,26 +318,15 @@
         }
     };
 
-    function handleFormSubmit() {
-        const form = document.getElementById('loanForm');
-        if (form.reportValidity()) {
-            processAndRedirect();
-        }
-    }
-
     function submitStep1(event) {
         event.preventDefault();
-        processAndRedirect();
-    }
 
-    function processAndRedirect() {
         const loanType = document.getElementById('loanType').value;
         const loanAmt = Number(document.getElementById('loanAmt').value) || 0;
         const loanTermVal = document.getElementById('loanTerm').value;
         const loanPurpose = document.getElementById('loanPurpose').value;
 
         const months = Number(loanTermVal.replace(/\D/g, '')) || 12;
-
         const annualRate = 0.05;
         const totalInterest = loanAmt * annualRate * (months / 12);
         const monthlyPayment = Math.round((loanAmt + totalInterest) / months);
@@ -366,11 +334,9 @@
         localStorage.setItem('loan_amount', loanAmt);
         localStorage.setItem('amount', loanAmt);
         localStorage.setItem('appliedAmount', loanAmt);
-
         localStorage.setItem('loan_term', months);
         localStorage.setItem('duration', months);
         localStorage.setItem('appliedTerm', loanTermVal);
-
         localStorage.setItem('monthly_repayment', monthlyPayment);
         localStorage.setItem('appliedLoanType', loanType);
         localStorage.setItem('appliedPurpose', loanPurpose);
